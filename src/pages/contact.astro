@@ -31,15 +31,16 @@ const jsonLd = [
     <p class="eyebrow">Contact</p>
     <h1>Nous contacter</h1>
     <p class="lead">
-      La messagerie du site est en cours de mise en place.
+      Une question sur le dispositif Jeanbrun, une erreur à signaler ou une
+      proposition de contribution ? Vous pouvez nous écrire.
     </p>
 
     <div class="contact-card card">
-      <p>Adresse prévue :</p>
-      <p class="email">{SITE.email}</p>
+      <p>Par e-mail :</p>
+      <p class="email"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p class="note">
-        Cette adresse n'est pas encore opérationnelle. Merci de ne pas y envoyer
-        de message pour le moment.
+        Pour une question fiscale personnelle, adressez-vous à un professionnel :
+        le site ne fournit pas de conseil individualisé.
       </p>
     </div>
 

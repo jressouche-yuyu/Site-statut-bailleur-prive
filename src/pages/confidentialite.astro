@@ -35,8 +35,24 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     <p>
       L'hébergeur traite ces données de connexion pour la sécurité de son service,
       selon sa <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité</a>.
-      L'adresse {SITE.email} est en cours de mise en place et ne reçoit pas encore
-      de messages. Cette page sera complétée lorsque la messagerie sera active.
+    </p>
+
+    <h2>Messages de contact</h2>
+    <p>
+      Lorsque vous écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>,
+      l'éditeur, Jonas Ressouche, traite votre adresse e-mail et les informations
+      contenues dans votre message pour répondre à votre demande. Ce traitement
+      repose sur son intérêt légitime à échanger avec les lecteurs. La durée de
+      conservation dépend du temps nécessaire pour traiter la demande et, le cas
+      échéant, des obligations légales applicables.
+    </p>
+    <p>
+      Les messages sont redirigés par OVHcloud vers une messagerie Gmail et sont
+      donc traités par ces prestataires. Leurs traitements et les transferts
+      éventuels hors de l'Espace économique européen sont décrits dans leurs
+      politiques de confidentialité :
+      <a href="https://www.ovhcloud.com/fr/terms-and-conditions/privacy-policy/">OVHcloud</a>
+      et <a href="https://policies.google.com/privacy?hl=fr">Google</a>.
     </p>
 
     <h2>Mesure d'audience et cookies</h2>
@@ -51,7 +67,9 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     <h2>Vos droits</h2>
     <p>
       Vous disposez notamment de droits d'accès, de rectification et d'effacement
-      de vos données, dans les conditions prévues par la réglementation. Pour les
+      de vos données, dans les conditions prévues par la réglementation. Pour une
+      demande concernant vos messages, écrivez à
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Pour les
       données de connexion traitées par GitHub, consultez sa
       <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité</a>.
       Vous pouvez également adresser une réclamation à la

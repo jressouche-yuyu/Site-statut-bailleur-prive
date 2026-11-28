@@ -27,8 +27,7 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     <p>
       Le site {SITE.name} ({SITE.url}) est édité à titre personnel par Jonas Ressouche.
       Directeur de la publication : Jonas Ressouche.
-      L'adresse de contact {SITE.email} est en cours de mise en place et ne
-      permet pas encore de recevoir des messages.
+      Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
     </p>
 
     <h2>Hébergement</h2>

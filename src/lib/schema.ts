@@ -31,6 +31,7 @@ export function organizationSchema() {
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
+    email: SITE.email,
     sameAs: Object.values(SITE.social),
   };
 }
