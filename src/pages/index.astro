@@ -102,7 +102,7 @@ const jsonLd = [
         <p class="lead">
           Aussi appelé <strong>dispositif Jeanbrun</strong>, le statut du bailleur
           privé permet d'<strong>amortir</strong> une partie du prix d'un logement
-          loué nu. Fonctionnement, taux, conditions et simulateur : tout est ici.
+          loué nu. Retrouvez les conditions, les taux et un outil pour examiner votre projet.
         </p>
         <div class="hero-actions">
           <a class="btn" href={url('/dispositif-jeanbrun')}>Comprendre le dispositif</a>
@@ -161,7 +161,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section container">
+  <section class="section container key-figures">
     <dl class="chiffres">
       <div>
         <dt>80 %</dt>
@@ -178,10 +178,10 @@ const jsonLd = [
     </dl>
   </section>
 
-  <section class="section">
+  <section class="section section-process">
     <div class="container">
       <Steps
-        title="Comment ça marche, en 4 étapes"
+        title="Le dispositif Jeanbrun en quatre étapes"
         steps={[
           { title: 'Acheter un appartement', body: 'Un logement collectif acquis dans la fenêtre d\'éligibilité, destiné à la location nue.' },
           { title: 'Choisir son loyer', body: 'Intermédiaire, social ou très social : plus le loyer est bas, plus le taux d\'amortissement est élevé.' },
@@ -468,6 +468,8 @@ const jsonLd = [
   /* Bande de chiffres : filet de presse, pas de carte. Le chiffre est pose en
      serif d'affichage sur un filet plein, la legende dessous. Aucune boite,
      aucune ombre, aucun picto — trois motifs qui signent une page generee. */
+  .key-figures { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+  .section-process { padding-top: clamp(2rem, 4vw, 4rem); }
   .chiffres {
     margin: 0;
     display: grid;

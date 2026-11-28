@@ -43,4 +43,12 @@ const { items } = Astro.props;
     color: var(--text);
     font-weight: 600;
   }
+  @media (max-width: 640px) {
+    .breadcrumbs ol { flex-wrap: nowrap; align-items: baseline; }
+    .breadcrumbs li { flex: 0 0 auto; min-width: 0; }
+    .breadcrumbs li:last-child { flex: 1 1 auto; }
+    .breadcrumbs span[aria-current='page'] {
+      display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+  }
 </style>

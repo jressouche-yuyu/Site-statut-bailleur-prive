@@ -174,21 +174,22 @@ const jsonLd = [
           <p class="result-value" id="r-annual">—</p>
           <p class="result-foot" id="r-rate">—</p>
         </div>
-        <div class="result-card accent">
+        <div class="result-card" id="r-save-card">
           <p class="result-label">Économie d'impôt / an</p>
           <p class="result-value" id="r-save">—</p>
           <p class="result-foot" id="r-save-foot">avec le dispositif Jeanbrun</p>
         </div>
-        <div class="result-card accent">
+        <div class="result-card" id="r-save9-card">
           <p class="result-label">Économie sur 9 ans</p>
           <p class="result-value" id="r-save9">—</p>
           <p class="result-foot">si les hypothèses restent constantes</p>
         </div>
-        <div class="result-card">
+        <div class="result-card" id="r-effort-card">
           <p class="result-label">Effort d'épargne / mois</p>
           <p class="result-value" id="r-effort">—</p>
           <p class="result-foot" id="r-effort-foot">crédit + charges + impôt estimé − loyer</p>
         </div>
+        <p class="result-limit" id="r-limit" hidden>Un déficit apparaît dans cette simulation : l'économie d'impôt dépend de votre situation et ne peut pas être calculée ici.</p>
       </div>
 
       <!-- Graphique comparatif -->
@@ -287,6 +288,8 @@ const jsonLd = [
     get('d-base-1').textContent = eur.format(netSans);
     get('d-base-2').textContent = eur.format(netAvec);
     get('tax-chart').hidden = hasDeficit;
+    ['r-save-card', 'r-save9-card', 'r-effort-card'].forEach((id) => { get(id).hidden = hasDeficit; });
+    get('r-limit').hidden = !hasDeficit;
 
     if (hasDeficit) {
       get('r-save').textContent = '—';
@@ -489,41 +492,17 @@ const jsonLd = [
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
-  .result-cards {
-    display: grid;
-    gap: var(--space-4);
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  }
-  .result-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-4) var(--space-6);
-    box-shadow: var(--shadow-sm);
-  }
-  .result-card.accent {
-    background: var(--accent-soft);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  .result-label {
-    margin: 0 0 var(--space-1);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-  .result-value {
-    margin: 0;
-    font-size: 1.6rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-  .result-card.accent .result-value {
-    color: var(--accent);
-  }
-  .result-foot {
-    margin: var(--space-1) 0 0;
-    font-size: 0.78rem;
-    color: var(--text-muted);
+  .result-cards { display: grid; gap: 0 2rem; }
+  .result-card { border-top: 1px solid var(--border); padding: 1rem 0; }
+  .result-card:first-child { border-top: 2px solid var(--primary); padding: 1.25rem 0 1.5rem; }
+  .result-label { margin: 0 0 .3rem; font-size: .9rem; color: var(--text-muted); }
+  .result-value { margin: 0; font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .result-card:first-child .result-value { font-family: var(--font-editorial); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; }
+  .result-foot { margin: .35rem 0 0; font-size: .85rem; color: var(--text-muted); }
+  .result-limit { margin: 0; padding: 1rem 0; border-top: 1px solid var(--border); line-height: 1.6; max-width: 65ch; }
+  @media (min-width: 700px) {
+    .result-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .result-card:first-child, .result-limit { grid-column: 1 / -1; }
   }
 
   .chart-title,

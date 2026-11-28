@@ -53,10 +53,10 @@ public/
 
 ## 🔍 Choix SEO / GEO
 
-- **Rendu 100 % statique** : HTML complet servi aux crawlers et aux moteurs génératifs, excellents Core Web Vitals.
+- **Rendu statique** : HTML disponible aux visiteurs et aux robots ; les performances se mesurent sur les pages réelles.
 - **Page pilier** `/dispositif-jeanbrun` reliée aux guides, au glossaire et au simulateur (cocon sémantique).
 - **Données structurées JSON-LD** : `Organization`, `WebSite`, `BreadcrumbList`, `Article`, `NewsArticle`, `FAQPage`, `HowTo`, `ItemList`, `DefinedTermSet`, `GovernmentService`.
-- **FAQ en clair + schéma** : réponses courtes et factuelles, directement citables par les IA (AI Overviews, Perplexity, ChatGPT).
+- **FAQ en clair + schéma quand pertinent** : utiles aux lecteurs ; aucun balisage ne garantit une citation par une IA ni un résultat enrichi.
 - **Sitemap** auto-généré (`@astrojs/sitemap`) + **canonical**, Open Graph et Twitter Card centralisés dans `components/Seo.astro`.
 - **robots.txt** autorisant explicitement les crawlers IA pour le GEO.
 - **Signaux de fraîcheur** : dates de publication / mise à jour affichées et exposées dans les schémas ; flux d'actualités.
@@ -64,7 +64,7 @@ public/
 
 ## 🔗 Publier un article (éditorial ou partenaire)
 
-Le blog ne fait aucune différence d'affichage entre les deux. Pour publier,
+Un contenu marqué partenaire affiche une mention visible. Pour publier,
 ajoute un fichier `src/content/actualites/mon-article.md` :
 
 ```yaml
@@ -73,27 +73,23 @@ title: "Titre de l'article"
 description: "Résumé pour le SEO (~155 caractères)."
 publishedAt: 2026-06-20
 author: "Nom de l'auteur"   # optionnel — défaut : la rédaction
-partner: true               # optionnel — usage interne (suivi des liens vendus)
+partner: true               # optionnel — signale un contenu partenaire
 readingMinutes: 5
 ---
 
-Corps de l'article en Markdown. Le lien du client est un lien Markdown
-classique — il est rendu en **dofollow** : [texte d'ancre](https://site-client.fr).
+Corps de l'article en Markdown. Pour un lien rémunéré, utiliser par exemple :
+<a href="https://site-client.fr" rel="sponsored">texte d'ancre</a>.
 ```
 
-- `partner: true` ne change **rien** à l'affichage tant que `EDITORIAL.disclosePartner`
-  vaut `false` dans `src/consts.ts` (articles indistincts). Bascule-le à `true`
-  pour afficher une mention « Contenu réalisé en partenariat » (transparence pub).
-- Les liens Markdown sont **dofollow** par défaut. Pour un lien non suivi, utilise
-  du HTML inline : `<a href="..." rel="nofollow">…</a>`.
+- `partner: true` affiche une mention « Contenu réalisé en partenariat ».
+- Qualifier individuellement les liens rémunérés avec `rel="sponsored"` (ou `nofollow`) ; la mention ne modifie pas les liens automatiquement.
 
 ## 🤖 Veille d'actualités automatique (Routine Claude Code)
 
-Une **Routine Claude Code** publie **1 à 3 articles/semaine** de façon autonome,
-en imitant un rythme humain (jours et heures variables en horaires de bureau
-Europe/Paris, **jamais la nuit**, part d'aléatoire). Elle ne publie **jamais deux
-fois le même sujet** (journal anti-doublon). Pas de clé API : la Routine tourne
-sur l'abonnement Claude Code.
+Une **Routine Claude Code** suit le playbook du dépôt. L'utilisateur indique
+deux publications par semaine ; le contrôle local vise actuellement 1 à 3
+et le calendrier externe doit être vérifié séparément. Le journal aide à éviter
+les doublons sans remplacer une recherche dans les contenus publiés.
 
 **Fonctionnement :** à chaque réveil planifié, la Routine suit le playbook
 **`scripts/veille-playbook.md`** :
@@ -101,8 +97,8 @@ sur l'abonnement Claude Code.
    1–3/sem, horaires, aléa) → `GO` ou `SKIP` ;
 2. si `GO`, veille par **recherche web** sur les thèmes du site, en évitant les
    sujets déjà traités ;
-3. rédige un article original (ton neutre/pédagogique, orienté investisseur)
-   avec **3–5 liens internes dont toujours la page pilier `/dispositif-jeanbrun`** ;
+3. rédige un article original et documenté, avec des liens internes choisis
+   pour leur pertinence et des enrichissements adaptés au sujet ;
 4. attribue une **vraie photo** (`assign-photo.mjs`), enregistre au journal
    (`news-record.mjs`), build, commit + push sur `main`.
 
@@ -116,8 +112,8 @@ anti-doublon est `scripts/news-ledger.json` (géré automatiquement).
   `scripts/veille-playbook.md`. »
 - **Dépôt** : `Site-statut-bailleur-prive` · **Environnement** : avec accès web.
 - **Réglage** : activer **« Allow unrestricted branch pushes »** (push sur `main`).
-- **Planning** : 2 passages/jour en semaine, ex. cron `0 9 * * 1-5` et
-  `0 15 * * 1-5` (UTC → ~10 h et ~16 h Paris). Doit correspondre à `runsPerDay`.
+- **Planning** : vérifier le planning effectivement configuré dans Claude et
+  son articulation avec `runsPerDay` avant toute modification.
 
 **Tester la cadence en local :** `npm run news:gate` (ou `NEWS_FORCE=1 npm run
 news:gate` pour forcer un `GO`).

@@ -90,7 +90,11 @@ th { background: var(--bg-soft); }
 }
 @media (max-width: 849px) {
   .article-hero { margin-bottom: 2.5rem; }
+  .article-hero h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.08; }
   .reading-rail { position: static; }
+  .reading-rail ol { display: flex; gap: 1.25rem; overflow-x: auto; padding-bottom: .4rem; }
+  .reading-rail li { flex: 0 0 auto; max-width: 16rem; }
+  .reading-rail a { padding: .65rem 0; }
   .article-hero .article-cover, .article-hero .guide-cover { min-height: 240px; aspect-ratio: 16 / 9; }
 }
 @media (prefers-reduced-motion: reduce) {

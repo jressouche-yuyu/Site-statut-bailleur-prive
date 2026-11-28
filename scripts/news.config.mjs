@@ -39,16 +39,16 @@ export const config = {
     "l'investisseur potentiel — sans survendre ni donner de conseil financier personnalisé.",
 
   // ─────────────────────────────────────────────────────────────────────────
-  // MAILLAGE INTERNE — toujours 2 à 3 liens, la page pilier TOUJOURS présente
+  // MAILLAGE INTERNE — liens utiles selon le sujet et l'intention
   // ─────────────────────────────────────────────────────────────────────────
-  /** Nombre de liens internes par article (brief 2026 : 3 à 5). */
-  internalLinks: { min: 3, max: 5 },
-  /** Page stratégique à pousser dans CHAQUE article (lien prioritaire). */
+  /** Minimum technique ; ajouter d'autres liens uniquement s'ils sont pertinents. */
+  internalLinks: { min: 1, max: 5 },
+  /** Page pilier à relier lorsque le sujet le justifie. */
   strategicPage: {
     url: '/dispositif-jeanbrun',
     label: 'le statut du bailleur privé (dispositif Jeanbrun)',
   },
-  /** Liens secondaires possibles (1 à 2 sont tirés au hasard selon le sujet). */
+  /** Liens à sélectionner pour leur pertinence ; ne pas tirer au hasard. */
   secondaryLinks: [
     { url: '/simulateur', topic: 'simuler le gain fiscal du dispositif' },
     { url: '/eligibilite', topic: "tester son éligibilité au dispositif" },
